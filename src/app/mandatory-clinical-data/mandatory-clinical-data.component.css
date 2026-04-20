@@ -1,0 +1,685 @@
+﻿* {
+      box-sizing: border-box;
+    }
+
+    :host {
+      display: block;
+
+      --bg: #f4f6f8;
+      --card: #fff;
+      --border: #d8dee6;
+      --accent: #0a5c6c;
+      --accent-hover: #094a58;
+      --accent-soft: #e6f2f4;
+      --text: #1c2329;
+      --muted: #5c6b7a;
+      --danger: #9a3412;
+      --danger-bg: #fff7ed;
+      --ok: #0d6e3f;
+      --ok-bg: #ecfdf5;
+      --radius: 10px;
+    
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 1.5rem;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header { margin-bottom: 1rem; }
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    header p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .criteria-banner {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.86rem;
+    }
+    .criteria-banner.ineligible {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .criteria-banner.eligible {
+      background: var(--ok-bg);
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .steps-nav {
+      margin-bottom: 1.35rem;
+    }
+    .steps-progress {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.45rem 0.4rem;
+    }
+    .steps-progress li {
+      min-width: 0;
+      margin: 0;
+      text-align: center;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      padding: 0.55rem 0.3rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .steps-progress li:hover:not(.is-current) {
+      border-color: #b8c9ce;
+      background: #fafcfd;
+    }
+    .steps-progress li:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .steps-progress li.is-done {
+      background: var(--accent-soft);
+      border-color: #b8d4db;
+      color: var(--accent);
+    }
+    .steps-progress li.is-current {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(10, 92, 108, 0.28);
+    }
+    @media (max-width: 720px) {
+      .steps-progress {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 420px) {
+      .steps-progress {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .step-panel { margin-bottom: 0.75rem; }
+    .step-panel:not(.is-active) { display: none !important; }
+    .step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .step-footer .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .step-footer .step-footer-end {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: flex-end;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    section h2 {
+      margin: 0 0 0.75rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .subhead {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0.85rem 0 0.35rem;
+    }
+    .subhead:first-child { margin-top: 0; }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(150px, 40%) 1fr;
+      gap: 0.5rem 1rem;
+      align-items: start;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eef1f4;
+    }
+    .row:last-child { border-bottom: none; }
+    .row > label, .row-label { font-size: 0.92rem; padding-top: 0.35rem; }
+    .row .field { min-width: 0; }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.25rem;
+      padding-top: 0.25rem;
+    }
+    .radio-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: normal;
+      cursor: pointer;
+      padding-top: 0;
+    }
+    .radio-row input[type="radio"] {
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--accent);
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .inline-hints {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      padding: 0.5rem 0.65rem;
+      background: #f8fafc;
+      border-radius: 6px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /*
+     * Vital interpretation chips are injected via innerHTML — they never get Angular’s
+     * encapsulation attribute, so plain .tag-danger / .tag-ok would not match. ::ng-deep
+     * applies these styles to dynamically inserted spans.
+     */
+    :host ::ng-deep .tag-danger {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: #9a3412;
+      background: #fff7ed;
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(154, 52, 18, 0.12);
+    }
+
+    :host ::ng-deep .tag-ok {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: #0f766e;
+      background: #d1fae5;
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(15, 118, 110, 0.1);
+    }
+
+    /* Neutral line (e.g. “enter DOB”) — inner span uses class hint */
+    :host ::ng-deep .hint span.hint {
+      display: inline;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .is-hidden { display: none !important; }
+    #labChartRow.is-hidden,
+    #procedureNameRow.is-hidden,
+    #addOnServicePackageRow.is-hidden,
+    #imagingDetailsBlock.is-hidden {
+      display: none !important;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--accent);
+    }
+
+    /* Package sub-components (app-pkg-*): pierce encapsulation so row/field styles apply */
+    :host ::ng-deep .package-clinical-panels-wrapper .package-clinical-panel {
+      display: block;
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      background: #fafcfd;
+      border: 1px solid #d0e4e8;
+      border-radius: var(--radius);
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .package-clinical-panel h3 {
+      margin: 0 0 0.65rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .row {
+      display: grid;
+      grid-template-columns: minmax(150px, 40%) 1fr;
+      gap: 0.5rem 1rem;
+      align-items: start;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eef1f4;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .row:last-child {
+      border-bottom: none;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .row > label,
+    :host ::ng-deep .package-clinical-panels-wrapper .row-label {
+      font-size: 0.92rem;
+      padding-top: 0.35rem;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .row .field {
+      min-width: 0;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper input[type="text"],
+    :host ::ng-deep .package-clinical-panels-wrapper input[type="number"],
+    :host ::ng-deep .package-clinical-panels-wrapper input[type="date"],
+    :host ::ng-deep .package-clinical-panels-wrapper input[type="time"],
+    :host ::ng-deep .package-clinical-panels-wrapper input[type="file"],
+    :host ::ng-deep .package-clinical-panels-wrapper select,
+    :host ::ng-deep .package-clinical-panels-wrapper textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.25rem;
+      padding-top: 0.25rem;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .radio-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: normal;
+      cursor: pointer;
+      padding-top: 0;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .radio-row input[type="radio"] {
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--accent);
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+    :host ::ng-deep .package-clinical-panels-wrapper .checkbox-row input[type="checkbox"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--accent);
+    }
+
+    .muted-panel {
+      padding: 0.75rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .package-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .package-section-lead {
+      margin: -0.15rem 0 0.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .package-subsection-title {
+      margin: 0 0 0.65rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .package-eligibility-card,
+    .package-select-card,
+    .package-ui-shell {
+      padding: 1rem 1.15rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .package-eligibility-hint {
+      margin-top: 0 !important;
+      margin-bottom: 0.65rem !important;
+    }
+
+    .eligible-packages-chips {
+      min-height: 0.5rem;
+    }
+
+    .package-chips-empty {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding: 0.5rem 0;
+    }
+
+    :host ::ng-deep .ecc-package-chip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    :host ::ng-deep .ecc-package-chip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.65rem;
+      padding: 0.5rem 0.65rem;
+      background: var(--accent-soft);
+      border: 1px solid #c5dde3;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    :host ::ng-deep .ecc-package-chip__code {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    :host ::ng-deep .ecc-package-chip__name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    :host ::ng-deep .ecc-package-chip__reason {
+      flex-basis: 100%;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    :host ::ng-deep .ecc-package-chip__badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+
+    .package-ui-placeholder {
+      margin: 0 0 1rem;
+      padding: 1rem 1rem;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .package-ui-placeholder.is-hidden {
+      display: none !important;
+    }
+
+    .package-ui-shell--has-selection .package-clinical-panels-wrapper {
+      margin-top: 0.25rem;
+    }
+
+    .package-clinical-panels-wrapper {
+      margin-top: 0;
+    }
+
+    .package-routing-block {
+      margin-bottom: 1rem;
+    }
+    .package-clinical-panel {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      background: #fafcfd;
+      border: 1px solid #d0e4e8;
+      border-radius: var(--radius);
+    }
+    .package-clinical-panel h3 {
+      margin: 0 0 0.65rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .package-clinical-panel .subhead-mini {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0.5rem 0 0.35rem;
+    }
+    button {
+      font: inherit;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); filter: none; }
+    .btn-secondary { background: #e9ecef; color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .clinical-report-wrap {
+      margin-top: 1.25rem;
+      padding: 1.25rem 1.35rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .clinical-report-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    /* Injected via innerHTML — must pierce encapsulation so dl/dt/dd grid applies */
+    :host ::ng-deep .clinical-report {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    :host ::ng-deep .clinical-report .cr-doc-header {
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    :host ::ng-deep .clinical-report .cr-doc-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    :host ::ng-deep .clinical-report .cr-doc-meta {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    :host ::ng-deep .clinical-report .cr-section {
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #e8edf2;
+    }
+    :host ::ng-deep .clinical-report .cr-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    :host ::ng-deep .clinical-report .cr-h {
+      margin: 0 0 0.6rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    :host ::ng-deep .clinical-report .cr-dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: minmax(11rem, 36%) 1fr;
+      column-gap: 1.25rem;
+      row-gap: 0.5rem;
+      align-items: start;
+    }
+    :host ::ng-deep .clinical-report .cr-dl dt {
+      margin: 0;
+      font-weight: 600;
+      color: #334155;
+      font-size: 0.88rem;
+    }
+    :host ::ng-deep .clinical-report .cr-dl dd {
+      margin: 0;
+      font-size: 0.9rem;
+      min-width: 0;
+    }
+    :host ::ng-deep .clinical-report .cr-empty {
+      color: #94a3b8;
+      font-style: italic;
+    }
+    :host ::ng-deep .clinical-report .cr-list {
+      margin: 0.25rem 0 0;
+      padding-left: 1.15rem;
+    }
+    :host ::ng-deep .clinical-report .cr-list li { margin: 0.2rem 0; }
+    :host ::ng-deep .clinical-report .cr-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #475569;
+      margin-left: 0.35rem;
+    }
+    .cr-json-details {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .cr-json-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    :host ::ng-deep .output-json {
+      margin-top: 0.65rem;
+      padding: 1rem;
+      background: #1e2936;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 280px;
+      overflow: auto;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      :host {
+        background: #fff;
+        padding: 0.75rem;
+      }
+      .wrap { max-width: none; margin: 0; }
+      .clinical-report-wrap {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .clinical-report-toolbar,
+      .cr-json-details {
+        display: none !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+      :host ::ng-deep .clinical-report .cr-dl { grid-template-columns: 1fr; }
+    }

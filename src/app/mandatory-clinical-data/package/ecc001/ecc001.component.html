@@ -1,0 +1,32 @@
+<h3>ECC001 — Clinical signs &amp; symptoms (package-specific)</h3>
+                <div class="row">
+                  <label for="pkg_ecc001_clinicalExamNote">Clinical history &amp; examination</label>
+                  <div class="field">
+                    <input type="file" id="pkg_ecc001_clinicalExamNote" name="pkg_ecc001_clinicalExamNote" accept=".pdf,.png,.jpg,.jpeg,.webp" multiple />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc001-cough">Cough</div>
+                  <div class="field checkbox-row">
+                    <label><input type="checkbox" id="pkg_ecc001_coughPresent" name="pkg_ecc001_coughPresent" /> Present</label>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc001_temperatureC">Temperature (°C)</label>
+                  <div class="field"><input type="number" id="pkg_ecc001_temperatureC" name="pkg_ecc001_temperatureC" min="30" max="45" step="any" /></div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc001_respiratoryRate">Respiratory rate (/min)</label>
+                  <div class="field"><input type="number" id="pkg_ecc001_respiratoryRate" name="pkg_ecc001_respiratoryRate" min="0" max="120" step="1" /></div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc001_spo2">SpO₂ (%)</label>
+                  <div class="field"><input type="number" id="pkg_ecc001_spo2" name="pkg_ecc001_spo2" min="0" max="100" step="1" /></div>
+                </div>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc001-chest">Chest indrawing</div>
+                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc001-chest">
+                    <label><input type="radio" name="pkg_ecc001_chestIndrawing" value="yes" /> Yes</label>
+                    <label><input type="radio" name="pkg_ecc001_chestIndrawing" value="no" /> No</label>
+                  </div>
+                </div>

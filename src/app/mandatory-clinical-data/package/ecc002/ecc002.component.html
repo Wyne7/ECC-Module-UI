@@ -1,0 +1,123 @@
+<h3>ECC002 — Dehydration &amp; clinical signs (package-specific)</h3>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc002-dia">Diarrhoea</div>
+                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc002-dia">
+                    <label><input type="radio" name="pkg_ecc002_isDiarrhoea" value="yes" /> Yes</label>
+                    <label><input type="radio" name="pkg_ecc002_isDiarrhoea" value="no" /> No</label>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_consistency">Consistency</label>
+                  <div class="field">
+                    <select id="pkg_ecc002_consistency" name="pkg_ecc002_consistency">
+                      <option value="">— Select —</option>
+                      <option value="Solid">Solid</option>
+                      <option value="Semi Solid">Semi Solid</option>
+                      <option value="Watery">Watery</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_duration">Duration</label>
+                  <div class="field" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+                    <input type="number" id="pkg_ecc002_duration" name="pkg_ecc002_duration" min="0" step="any" style="max-width:8rem" />
+                    <select id="pkg_ecc002_durationUnit" name="pkg_ecc002_durationUnit" style="max-width:10rem" aria-label="Duration unit">
+                      <option value="hours">Hours</option>
+                      <option value="days">Days</option>
+                    </select>
+                    <div class="hint" style="flex-basis:100%;margin-top:0">Auto-filled from chief complaint duration (same number and unit).</div>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_frequency">Frequency Per Day</label>
+                  <div class="field"><input type="number" id="pkg_ecc002_frequency" name="pkg_ecc002_frequency" min="0" step="any" /></div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_mentalStatus">Mental status</label>
+                  <div class="field">
+                    <select id="pkg_ecc002_mentalStatus" name="pkg_ecc002_mentalStatus">
+                      <option value="">— Select —</option>
+                      <option>Lethargic</option>
+                      <option>Unconscious</option>
+                      <option>Restless</option>
+                      <option>Irritable</option>
+                      <option>Normal</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_radialPulse">Radial pulse</label>
+                  <div class="field">
+                    <select id="pkg_ecc002_radialPulse" name="pkg_ecc002_radialPulse">
+                      <option value="">— Select —</option>
+                      <option>Absent</option>
+                      <option>Weak</option>
+                      <option>Easily palpable</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc002-sunken">Sunken eyes</div>
+                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc002-sunken">
+                    <label><input type="radio" name="pkg_ecc002_sunkenEyes" value="yes" /> Yes</label>
+                    <label><input type="radio" name="pkg_ecc002_sunkenEyes" value="no" /> No</label>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_skinPinch">Skin pinch</label>
+                  <div class="field"><input type="number" id="pkg_ecc002_skinPinch" name="pkg_ecc002_skinPinch" min="0" step="1" /></div>
+                  <div class="hint" style="flex-basis:100%;margin-top:0">eg. with seconds.</div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_thirst">Thirst</label>
+                  <div class="field">
+                    <select id="pkg_ecc002_thirst" name="pkg_ecc002_thirst">
+                      <option value="">— Select —</option>
+                      <option>Unable to drink</option>
+                      <option>drink poorly</option>
+                      <option>drink quickly</option>
+                      <option>drink normally</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc002-ort">Oral rehydration therapy failed</div>
+                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc002-ort">
+                    <label><input type="radio" name="pkg_ecc002_isOrtFailed" value="yes" /> Yes</label>
+                    <label><input type="radio" name="pkg_ecc002_isOrtFailed" value="no" /> No</label>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc002-blood">Blood in stool</div>
+                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc002-blood">
+                    <label><input type="radio" name="pkg_ecc002_isBloodInStool" value="yes" /> Yes</label>
+                    <label><input type="radio" name="pkg_ecc002_isBloodInStool" value="no" /> No</label>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc002-rectal">Rectal prolapse</div>
+                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc002-rectal">
+                    <label><input type="radio" name="pkg_ecc002_isRectalProlapse" value="yes" /> Yes</label>
+                    <label><input type="radio" name="pkg_ecc002_isRectalProlapse" value="no" /> No</label>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="row-label" id="lbl-pkg-ecc002-abd">Abdominal pain</div>
+                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc002-abd">
+                    <label><input type="radio" name="pkg_ecc002_isAbdominalPain" value="yes" /> Yes</label>
+                    <label><input type="radio" name="pkg_ecc002_isAbdominalPain" value="no" /> No</label>
+                  </div>
+                </div>
+                <div class="row">
+                  <label for="pkg_ecc002_clinicalNotes">Clinical notes</label>
+                  <div class="field">
+                    <input
+                      type="file"
+                      id="pkg_ecc002_clinicalNotes"
+                      name="pkg_ecc002_clinicalNotes"
+                      accept=".pdf,.png,.jpg,.jpeg,.webp"
+                      multiple
+                    />
+                    <div class="hint">Optional upload. JSON export lists file metadata only.</div>
+                  </div>
+                </div>

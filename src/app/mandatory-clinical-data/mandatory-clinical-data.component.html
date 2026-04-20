@@ -1,0 +1,673 @@
+﻿  <div class="wrap">
+      <header class="no-print">
+        <h1>Mandatory clinical data</h1>
+        <p>ECC-style steps. Neonatal screening when age &lt; 28 days. After package routing: <strong>treatment</strong> (step 9), then lab, imaging, and <strong>discharge</strong> (step 12) when inpatient.</p>
+      </header>
+
+      <div class="criteria-banner no-print" id="eccEligibilityBanner" aria-live="polite">
+        <strong>ECC eligibility:</strong> Enter date of birth. Patients <strong>older than 5 years</strong> are not eligible for ECC packages.
+        <div id="eccEligibilityDetail" style="margin-top: 0.4rem"></div>
+      </div>
+
+      <nav class="steps-nav no-print" aria-label="Form steps">
+      <ol class="steps-progress" id="stepsProgress">
+        <li class="is-current" data-step-indicator="1" tabindex="0" role="button">Patient Demo</li>
+        <li data-step-indicator="2" tabindex="0" role="button">Chief complaint</li>
+        <li data-step-indicator="3" tabindex="0" role="button">Vital Signs </li>
+        <li data-step-indicator="4" tabindex="0" role="button">General Danger Signs</li>
+        <li data-step-indicator="5" tabindex="0" role="button">General Symptom screening</li>
+        <li data-step-indicator="6" tabindex="0" role="button">Neonatal Screening</li>
+        <li data-step-indicator="7" tabindex="0" role="button">Assessment</li>
+        <li data-step-indicator="8" tabindex="0" role="button">ECC packages</li>
+        <li data-step-indicator="9" tabindex="0" role="button">Treatment</li>
+        <li data-step-indicator="10" tabindex="0" role="button">Lab</li>
+        <li data-step-indicator="11" tabindex="0" role="button">Imaging</li>
+        <li data-step-indicator="12" tabindex="0" role="button">Discharge</li>
+      </ol>
+      </nav>
+
+      <form id="mandatoryClinicalForm" class="no-print" novalidate>
+        <div class="step-panel is-active" data-step="1" id="stepPanel1" aria-labelledby="st1">
+          <section>
+            <h2 id="st1">Step 1 — Patient demographics</h2>
+            <div class="row">
+              <label for="dateOfBirth">Date of birth</label>
+              <div class="field">
+                <input type="date" id="dateOfBirth" name="dateOfBirth" />
+                <div class="hint">Age is calculated from today’s date.</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label">Computed age</div>
+              <div class="field">
+                <div id="computedAgeDisplay" class="inline-hints" aria-live="polite">Enter date of birth.</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-sex">Sex</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-sex">
+                <label><input type="radio" name="sex" value="male" /> Male</label>
+                <label><input type="radio" name="sex" value="female" /> Female</label>
+              </div>
+            </div>
+            <div class="row">
+              <label for="weightKg">Weight (kg)</label>
+              <div class="field">
+                <input type="number" id="weightKg" name="weightKg" min="0" step="any" placeholder="e.g. 12.5" />
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="2" id="stepPanel2" aria-labelledby="st2">
+          <section>
+            <h2 id="st2">Step 2 — Chief complaint</h2>
+            <div class="row">
+              <label for="chiefComplaint">Chief complaint</label>
+              <div class="field">
+                <textarea id="chiefComplaint" name="chiefComplaint" rows="3" placeholder="Free text"></textarea>
+              </div>
+            </div>
+            <div class="row">
+              <label for="chiefComplaintDuration">Duration of chief complaint</label>
+              <div class="field" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+                <input type="number" id="chiefComplaintDuration" name="chiefComplaintDuration" min="0" step="any" style="max-width:8rem" />
+                <select id="chiefComplaintDurationUnit" name="chiefComplaintDurationUnit" style="max-width:10rem">
+                  <option value="hours">Hours</option>
+                  <option value="days">Days</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-onset">Onset</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-onset">
+                <label><input type="radio" name="chiefComplaintOnset" value="sudden" /> Sudden</label>
+                <label><input type="radio" name="chiefComplaintOnset" value="gradual" /> Gradual</label>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="3" id="stepPanel3" aria-labelledby="st3">
+          <section>
+            <h2 id="st3">Step 3 — Vital signs</h2>
+            <p class="hint" style="margin:-0.25rem 0 0.5rem">Reference: Temp 36.5–37.5 °C normal; SpO₂ &lt; 92% on room air = danger; AVPU other than Alert = danger sign.</p>
+            <div class="row">
+              <label for="tempC">Temperature (°C)</label>
+              <div class="field">
+                <input type="number" id="tempC" name="tempC" min="30" max="45" step="any" />
+                <div id="tempInterpretation" class="hint"></div>
+              </div>
+            </div>
+            <div class="row">
+              <label for="heartRateBpm">Heart rate (bpm)</label>
+              <div class="field">
+                <input type="number" id="heartRateBpm" name="heartRateBpm" min="0" max="300" step="1" />
+                <div id="hrInterpretation" class="hint"></div>
+              </div>
+            </div>
+            <div class="row">
+              <label for="respiratoryRate">Respiratory rate (breaths/min)</label>
+              <div class="field">
+                <input type="number" id="respiratoryRate" name="respiratoryRate" min="0" max="120" step="1" />
+                <div id="rrInterpretation" class="hint"></div>
+              </div>
+            </div>
+            <div class="row">
+              <label for="systolicBp">Systolic BP (mmHg) <span class="hint">(optional)</span></label>
+              <div class="field">
+                <input type="number" id="systolicBp" name="systolicBp" min="0" max="250" step="1" />
+              </div>
+            </div>
+            <div class="row">
+              <label for="diastolicBp">Diastolic BP (mmHg) <span class="hint">(optional)</span></label>
+              <div class="field">
+                <input type="number" id="diastolicBp" name="diastolicBp" min="0" max="200" step="1" />
+              </div>
+            </div>
+            <div class="row">
+              <label for="spo2RoomAir">SpO₂ on room air (%)</label>
+              <div class="field">
+                <input type="number" id="spo2RoomAir" name="spo2RoomAir" min="0" max="100" step="1" />
+                <div id="spo2Interpretation" class="hint"></div>
+              </div>
+            </div>
+            <div class="row">
+              <label for="avpu">Level of consciousness (AVPU)</label>
+              <div class="field">
+                <select id="avpu" name="avpu">
+                  <option value="">— Select —</option>
+                  <option value="A">A — Alert</option>
+                  <option value="V">V — Responds to verbal</option>
+                  <option value="P">P — Responds to pain</option>
+                  <option value="U">U — Unresponsive</option>
+                </select>
+                <div id="avpuInterpretation" class="hint"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="4" id="stepPanel4" aria-labelledby="st4">
+          <section>
+            <h2 id="st4">Step 4 — General danger signs</h2>
+            <p class="hint" style="margin:-0.25rem 0 0.75rem">Yes/No for each. Signs of shock should correlate with abnormal vitals in practice.</p>
+            <div class="row">
+              <div class="row-label" id="lbl-rd">Respiratory distress</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-rd">
+                <label><input type="radio" name="respiratoryDistress" value="yes" /> Yes</label>
+                <label><input type="radio" name="respiratoryDistress" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-shock">Signs of shock</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-shock">
+                <label><input type="radio" name="signsOfShock" value="yes" /> Yes</label>
+                <label><input type="radio" name="signsOfShock" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-bleed">Active bleeding</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-bleed">
+                <label><input type="radio" name="activeBleeding" value="yes" /> Yes</label>
+                <label><input type="radio" name="activeBleeding" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-conv">Convulsions</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-conv">
+                <label><input type="radio" name="convulsions" value="yes" /> Yes</label>
+                <label><input type="radio" name="convulsions" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-feed">Feeding difficulty</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-feed">
+                <label><input type="radio" name="feedingDifficulty" value="yes" /> Yes</label>
+                <label><input type="radio" name="feedingDifficulty" value="no" /> No</label>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="5" id="stepPanel5" aria-labelledby="st5">
+          <section>
+            <h2 id="st5">Step 5 — General symptom screening</h2>
+
+            <div class="subhead">Respiratory</div>
+            <div class="row">
+              <div class="row-label" id="lbl-cough">Cough</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-cough">
+                <label><input type="radio" name="cough" value="yes" /> Yes</label>
+                <label><input type="radio" name="cough" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-dyb">Difficulty breathing</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-dyb">
+                <label><input type="radio" name="difficultyBreathing" value="yes" /> Yes</label>
+                <label><input type="radio" name="difficultyBreathing" value="no" /> No</label>
+              </div>
+            </div>
+
+            <div class="subhead">GI</div>
+            <div class="row">
+              <div class="row-label" id="lbl-dia">Diarrhoea</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-dia">
+                <label><input type="radio" name="diarrhoea" value="yes" /> Yes</label>
+                <label><input type="radio" name="diarrhoea" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-vom">Vomiting</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-vom">
+                <label><input type="radio" name="vomiting" value="yes" /> Yes</label>
+                <label><input type="radio" name="vomiting" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-abd">Abdominal pain</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-abd">
+                <label><input type="radio" name="abdominalPain" value="yes" /> Yes</label>
+                <label><input type="radio" name="abdominalPain" value="no" /> No</label>
+              </div>
+            </div>
+
+            <div class="subhead">Neurological</div>
+            <div class="row">
+              <div class="row-label" id="lbl-seiz">Seizure</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-seiz">
+                <label><input type="radio" name="seizure" value="yes" /> Yes</label>
+                <label><input type="radio" name="seizure" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-neuro">Neurological deficit</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-neuro">
+                <label><input type="radio" name="neurologicalDeficit" value="yes" /> Yes</label>
+                <label><input type="radio" name="neurologicalDeficit" value="no" /> No</label>
+              </div>
+            </div>
+
+            <div class="subhead">DHF screening</div>
+            <div class="row">
+              <div class="row-label" id="lbl-dhfFever">Fever (symptom)</div>
+              <div class="field">
+                <div class="radio-row" role="radiogroup" aria-labelledby="lbl-dhfFever">
+                  <label><input type="radio" name="dhfFeverSymptom" value="yes" /> Yes</label>
+                  <label><input type="radio" name="dhfFeverSymptom" value="no" /> No</label>
+                </div>
+                <div class="hint" id="dhfFeverFromVitalsNote">Auto-set from <strong>Temperature (°C)</strong> in Step 3: Yes if &gt; 37.5 °C, No if ≤ 37.5 °C (when temperature is entered).</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-muco">Mucosal bleeding</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-muco">
+                <label><input type="radio" name="mucosalBleeding" value="yes" /> Yes</label>
+                <label><input type="radio" name="mucosalBleeding" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <label for="hessTest">Hess&apos;s test</label>
+              <div class="field">
+                <select id="hessTest" name="hessTest">
+                  <option value="">— Select —</option>
+                  <option value="positive">Positive</option>
+                  <option value="negative">Negative</option>
+                  <option value="normal">Normal</option>
+                  <option value="not_done">Not done</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="subhead">Trauma</div>
+            <div class="row">
+              <div class="row-label" id="lbl-inj">History of injury</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-inj">
+                <label><input type="radio" name="historyOfInjury" value="yes" /> Yes</label>
+                <label><input type="radio" name="historyOfInjury" value="no" /> No</label>
+              </div>
+            </div>
+
+            <div class="subhead">Hydration status</div>
+            <div class="row">
+              <label for="hydrationStatus">Hydration status</label>
+              <div class="field">
+                <select id="hydrationStatus" name="hydrationStatus">
+                  <option value="">— Select —</option>
+                  <option value="normal">Normal</option>
+                  <option value="some_dehydration">Some dehydration</option>
+                  <option value="severe_dehydration">Severe dehydration</option>
+                </select>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="6" id="stepPanel6" aria-labelledby="st6">
+          <section>
+            <h2 id="st6">Step 6 — Neonatal screening</h2>
+            <div id="neonatalNotApplicable" class="muted-panel is-hidden">
+              This section applies only when age is <strong>under 28 days</strong> (neonate). Fields below are ignored in the exported data when not applicable.
+            </div>
+            <div id="neonatalFieldsBlock">
+              <div class="row">
+                <label for="feedingStatusNeonatal">Feeding status</label>
+                <div class="field">
+                  <select id="feedingStatusNeonatal" name="feedingStatusNeonatal">
+                    <option value="">— Select —</option>
+                    <option value="normal">Normal</option>
+                    <option value="poor">Poor</option>
+                    <option value="unable">Unable</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="row-label" id="lbl-tempInst">Temperature instability</div>
+                <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-tempInst">
+                  <label><input type="radio" name="temperatureInstability" value="yes" /> Yes</label>
+                  <label><input type="radio" name="temperatureInstability" value="no" /> No</label>
+                </div>
+              </div>
+              <div class="row">
+                <div class="row-label" id="lbl-jaundice">Jaundice</div>
+                <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-jaundice">
+                  <label><input type="radio" name="neonatalJaundice" value="yes" /> Yes</label>
+                  <label><input type="radio" name="neonatalJaundice" value="no" /> No</label>
+                </div>
+              </div>
+              <div class="row">
+                <label for="birthWeightKg">Birth weight (kg)</label>
+                <div class="field">
+                  <input type="number" id="birthWeightKg" name="birthWeightKg" min="0" step="any" />
+                </div>
+              </div>
+              <div class="row">
+                <label for="gestationalAgeWeeks">Gestational age (weeks)</label>
+                <div class="field">
+                  <input type="number" id="gestationalAgeWeeks" name="gestationalAgeWeeks" min="20" max="45" step="1" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="row-label" id="lbl-resus">Need for resuscitation</div>
+                <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-resus">
+                  <label><input type="radio" name="needResuscitation" value="yes" /> Yes</label>
+                  <label><input type="radio" name="needResuscitation" value="no" /> No</label>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="7" id="stepPanel7" aria-labelledby="st7">
+          <section>
+            <h2 id="st7">Step 7 — Initial clinical assessment</h2>
+            <div class="row">
+              <label for="assessmentDate">Date</label>
+              <div class="field"><input type="date" id="assessmentDate" name="assessmentDate" /></div>
+            </div>
+            <div class="row">
+              <label for="provisionalDiagnosis">Provisional diagnosis</label>
+              <div class="field">
+                <input type="text" id="provisionalDiagnosis" name="provisionalDiagnosis" />
+              </div>
+            </div>
+            <div class="row">
+              <label for="serviceType">Type of service</label>
+              <div class="field">
+                <select id="serviceType" name="serviceType">
+                  <option value="">— Select —</option>
+                  <option value="inpatient">Inpatient</option>
+                  <option value="outpatient">Outpatient</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <label for="admissionOrOpdDate">Date of admission / OPD</label>
+              <div class="field"><input type="date" id="admissionOrOpdDate" name="admissionOrOpdDate" /></div>
+            </div>
+            <div class="row">
+              <label for="admissionTime">Time of admission</label>
+              <div class="field"><input type="time" id="admissionTime" name="admissionTime" /></div>
+            </div>
+            <div class="row">
+              <label for="referredBy">Referred by</label>
+              <div class="field">
+                <input type="text" id="referredBy" name="referredBy" placeholder="Free text" />
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="8" id="stepPanel8" aria-labelledby="st8">
+          <section class="package-section" aria-describedby="packageSectionIntro">
+            <h2 id="st8">Step 8 — ECC package clinical documentation</h2>
+            <p id="packageSectionIntro" class="package-section-lead">
+              Eligible packages (ECC001–ECC011 and add-ons) are derived from the patient form. Use the dropdown to open the matching ECC UI; mandatory data is copied into each panel when you change the form.
+            </p>
+
+            <div class="package-eligibility-card">
+              <h3 class="package-subsection-title">Eligible packages</h3>
+              <p class="hint package-eligibility-hint">Computed from demographics, vitals, danger signs, symptoms, hydration, neonatal fields, and related rules.</p>
+              <div id="eligiblePackagesChips" class="eligible-packages-chips" aria-live="polite"></div>
+            </div>
+
+            <div class="package-select-card">
+              <h3 class="package-subsection-title">Select package</h3>
+              <div class="package-routing-block">
+                <div class="row">
+                  <label for="eligiblePackageSelect">Package for this episode</label>
+                  <div class="field">
+                    <select id="eligiblePackageSelect" aria-describedby="packageEligibilityHint">
+                      <option value="">— Complete screening —</option>
+                    </select>
+                    <div id="packageEligibilityHint" class="hint" style="margin-top:0.35rem"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="packageUiShell" class="package-ui-shell">
+              <h3 class="package-subsection-title">Package-specific clinical UI</h3>
+              <div id="packageUiPlaceholder" class="package-ui-placeholder">
+                <p>Select a package in the dropdown above to show its dedicated ECC form (ECC001 through ECC011, plus add-ons when eligible).</p>
+              </div>
+              <div id="packageClinicalPanels" class="package-clinical-panels-wrapper">
+                <app-pkg-ecc001 class="package-clinical-panel is-hidden" data-package="ECC001"></app-pkg-ecc001>
+
+                <app-pkg-ecc002 class="package-clinical-panel is-hidden" data-package="ECC002"></app-pkg-ecc002>
+                <app-pkg-ecc003 class="package-clinical-panel is-hidden" data-package="ECC003"></app-pkg-ecc003>
+                <app-pkg-ecc004 class="package-clinical-panel is-hidden" data-package="ECC004"></app-pkg-ecc004>
+                <app-pkg-ecc005 class="package-clinical-panel is-hidden" data-package="ECC005"></app-pkg-ecc005>
+                <app-pkg-ecc006 class="package-clinical-panel is-hidden" data-package="ECC006"></app-pkg-ecc006>
+                <app-pkg-ecc007 class="package-clinical-panel is-hidden" data-package="ECC007"></app-pkg-ecc007>
+                <app-pkg-ecc008 class="package-clinical-panel is-hidden" data-package="ECC008"></app-pkg-ecc008>
+                <app-pkg-ecc009 class="package-clinical-panel is-hidden" data-package="ECC009"></app-pkg-ecc009>
+                <app-pkg-ecc010 class="package-clinical-panel is-hidden" data-package="ECC010"></app-pkg-ecc010>
+                <app-pkg-ecc011 class="package-clinical-panel is-hidden" data-package="ECC011"></app-pkg-ecc011>
+                <app-pkg-add004 class="package-clinical-panel is-hidden" data-package="ADD004"></app-pkg-add004>
+                <app-pkg-add005 class="package-clinical-panel is-hidden" data-package="ADD005"></app-pkg-add005>
+                <app-pkg-add007 class="package-clinical-panel is-hidden" data-package="ADD007"></app-pkg-add007>
+
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="9" id="stepPanel9" aria-labelledby="st9">
+          <section>
+            <h2 id="st9">Step 9 — Medications &amp; procedures</h2>
+            <p class="hint" style="margin-top:0">Same structure as ECC002 treatment.</p>
+            <div class="row">
+              <div class="row-label" id="lbl-isOralMedication">Oral medication</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-isOralMedication">
+                <label><input type="radio" name="isOralMedication" value="yes" /> Yes</label>
+                <label><input type="radio" name="isOralMedication" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-isIvMedication">IV medication</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-isIvMedication">
+                <label><input type="radio" name="isIvMedication" value="yes" /> Yes</label>
+                <label><input type="radio" name="isIvMedication" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-hasProcedure">Procedure</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-hasProcedure">
+                <label><input type="radio" name="hasProcedure" value="yes" /> Yes</label>
+                <label><input type="radio" name="hasProcedure" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row is-hidden" id="procedureNameRow" aria-hidden="true">
+              <label for="procedureName">Name of procedure</label>
+              <div class="field">
+                <input type="text" id="procedureName" name="procedureName" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-isOxygenTherapy">Oxygen therapy</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-isOxygenTherapy">
+                <label><input type="radio" name="isOxygenTherapy" value="yes" /> Yes</label>
+                <label><input type="radio" name="isOxygenTherapy" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-isBloodTransfusion">Blood transfusion</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-isBloodTransfusion">
+                <label><input type="radio" name="isBloodTransfusion" value="yes" /> Yes</label>
+                <label><input type="radio" name="isBloodTransfusion" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-isICU">ICU</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-isICU">
+                <label><input type="radio" name="isICU" value="yes" /> Yes</label>
+                <label><input type="radio" name="isICU" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-label" id="lbl-isHDU">HDU</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-isHDU">
+                <label><input type="radio" name="isHDU" value="yes" /> Yes</label>
+                <label><input type="radio" name="isHDU" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="subhead" style="margin-top:0.85rem">Add-on service</div>
+            <div class="row">
+              <div class="row-label" id="lbl-hasAddOnService">Add-on service (extra eligible package)</div>
+              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-hasAddOnService">
+                <label><input type="radio" name="hasAddOnService" value="yes" /> Yes</label>
+                <label><input type="radio" name="hasAddOnService" value="no" /> No</label>
+              </div>
+            </div>
+            <div class="row is-hidden" id="addOnServicePackageRow" aria-hidden="true">
+              <label for="addOnServicePackage">Add-on package</label>
+              <div class="field">
+                <select id="addOnServicePackage" name="addOnServicePackage" aria-describedby="addOnServicePackageHint">
+                  <option value="">— Select —</option>
+                </select>
+                <div id="addOnServicePackageHint" class="hint" style="margin-top:0.35rem"></div>
+              </div>
+            </div>
+            <div class="row">
+              <label for="treatmentOther">Clinical notes</label>
+              <div class="field">
+                <textarea id="treatmentOther" name="treatmentOther" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="row">
+              <label for="documentUpload">Document upload</label>
+              <div class="field">
+                <input type="file" id="documentUpload" name="documentUpload" accept=".pdf,.png,.jpg,.jpeg,.webp" multiple />
+                
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="10" id="stepPanel10" aria-labelledby="st10">
+          <section>
+            <h2 id="st10">Step 10 — Lab</h2>
+            <div class="row">
+              <div class="row-label" id="lbl-hasLabTest">Lab test</div>
+              <div class="field checkbox-row">
+                <input type="checkbox" id="hasLabTest" name="hasLabTest" aria-labelledby="lbl-hasLabTest" />
+                <label for="hasLabTest">Show lab summary chart</label>
+              </div>
+            </div>
+            <div class="row is-hidden" id="labChartRow" aria-hidden="true">
+              <label for="labSummaryChart">Lab summary chart</label>
+              <div class="field">
+                <input type="file" id="labSummaryChart" name="labSummaryChart" accept=".pdf,.png,.jpg,.jpeg,.webp" />
+                <div class="hint">JSON preview lists file metadata only.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="11" id="stepPanel11" aria-labelledby="st11">
+          <section>
+            <h2 id="st11">Step 11 — Imaging</h2>
+            <div class="row">
+              <div class="row-label" id="lbl-hasImage">Imaging</div>
+              <div class="field checkbox-row">
+                <input type="checkbox" id="hasImage" name="hasImage" aria-labelledby="lbl-hasImage" />
+                <label for="hasImage">Show imaging details &amp; upload</label>
+              </div>
+            </div>
+            <div id="imagingDetailsBlock" class="is-hidden" aria-hidden="true">
+              <div class="row">
+                <label for="imagingModality">Imaging type</label>
+                <div class="field">
+                  <select id="imagingModality" name="imagingModality">
+                    <option value="">— Select —</option>
+                    <option>X-ray</option>
+                    <option>USG</option>
+                    <option>CT</option>
+                    <option>MRI</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <label for="imagingLocation">Image location</label>
+                <div class="field">
+                  <input type="text" id="imagingLocation" name="imagingLocation" />
+                </div>
+              </div>
+              <div class="row">
+                <label for="radiologistNote">Radiologist note</label>
+                <div class="field">
+                  <textarea id="radiologistNote" name="radiologistNote" rows="3"></textarea>
+                </div>
+              </div>
+              <div class="row">
+                <label for="imagingFile">Imaging image file</label>
+                <div class="field">
+                  <input type="file" id="imagingFile" name="imagingFile" accept="image/*" />
+                  <div class="hint">Image upload only (e.g. PNG, JPEG, WebP).</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-panel" data-step="12" id="stepPanel12" aria-labelledby="st12">
+          <section id="dischargeSection">
+            <h2 id="st12">Step 12 — Discharge information</h2>
+            <p class="hint" style="margin-top:0">For <strong>inpatient</strong> episodes only. Outpatient visits typically have no discharge record.</p>
+            <div id="dischargeOnlyInpatient" class="muted-panel is-hidden">
+              Discharge fields apply when <strong>Type of service</strong> (step 7) is Inpatient.
+            </div>
+            <div id="dischargeFieldsBlock">
+              <div class="row">
+                <label for="dischargeDate">Date of discharge</label>
+                <div class="field"><input type="date" id="dischargeDate" name="dischargeDate" /></div>
+              </div>
+              <div class="row">
+                <div class="row-label">Length of hospitalization</div>
+                <div class="field">
+                  <input type="text" id="lengthOfStayDisplay" readonly disabled style="background:#f1f5f9" aria-live="polite" value="" />
+                  <div class="hint">Auto-calculated from admission date and discharge date when both are set.</div>
+                </div>
+              </div>
+              <div class="row">
+                <label for="dischargeStatus">Discharge status</label>
+                <div class="field">
+                  <select id="dischargeStatus" name="dischargeStatus">
+                    <option value="">— Select —</option>
+                    <option value="recovered">Recovered</option>
+                    <option value="improved">Improved</option>
+                    <option value="referred">Referred</option>
+                    <option value="death">Death</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn-secondary" id="btnPrev">Back</button>
+          <div class="step-footer-end">
+            <button type="button" class="btn-primary" id="btnNext">Next</button>
+            <div class="actions is-hidden" id="finalStepActions" aria-label="Discharge step actions">
+              <button type="button" class="btn-primary" id="btnCollect">View clinical summary</button>
+              <button type="button" class="btn-secondary" id="btnReset">Reset form</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div id="clinicalReportWrap" class="clinical-report-wrap" hidden aria-live="polite">
+        <div class="clinical-report-toolbar">
+          <button type="button" class="btn-secondary" id="btnPrintReport">Print / Save as PDF</button>
+        </div>
+        <div id="clinicalReport" class="clinical-report"></div>
+        <details class="cr-json-details">
+          <summary>Technical: raw JSON (for systems integration)</summary>
+          <pre class="output-json" id="outputJson"></pre>
+        </details>
+      </div>
+  </div>
