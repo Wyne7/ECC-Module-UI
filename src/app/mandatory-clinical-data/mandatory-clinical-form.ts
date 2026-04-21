@@ -14,7 +14,7 @@ export function initMandatoryClinicalForm(): void {
       const clinicalReport = document.getElementById("clinicalReport");
       const outputJson = document.getElementById("outputJson");
 
-      const TOTAL_STEPS = 12;
+      const TOTAL_STEPS = 11;
       var currentStep = 1;
 
       function radioValue(name) {
@@ -31,6 +31,11 @@ export function initMandatoryClinicalForm(): void {
         if (!el || el.value === "") return null;
         const n = Number(el.value);
         return Number.isFinite(n) ? n : null;
+      }
+
+      function valueOrEmpty(id) {
+        const el = document.getElementById(id);
+        return el && typeof el.value !== "undefined" ? String(el.value) : "";
       }
 
       function fileMeta(input) {
@@ -483,8 +488,8 @@ export function initMandatoryClinicalForm(): void {
 
       function buildClinicalContextSnippet() {
         const parts = [];
-        const cc = document.getElementById("chiefComplaint").value.trim();
-        const pd = document.getElementById("provisionalDiagnosis").value.trim();
+        const cc = valueOrEmpty("chiefComplaint").trim();
+        const pd = valueOrEmpty("provisionalDiagnosis").trim();
         if (cc) parts.push("Chief complaint: " + cc);
         if (pd) parts.push("Provisional diagnosis: " + pd);
         return parts.join("\n");
@@ -514,16 +519,6 @@ export function initMandatoryClinicalForm(): void {
           const v = radioValue("vomiting");
           if (d === "yes" || v === "yes") setRadioGroupValue("pkg_ecc002_isDiarrhoea", "yes");
           else if (d === "no" && v === "no") setRadioGroupValue("pkg_ecc002_isDiarrhoea", "no");
-          const dur = numOrNull("chiefComplaintDuration");
-          const unit = document.getElementById("chiefComplaintDurationUnit").value;
-          const durEl = document.getElementById("pkg_ecc002_duration");
-          const durUnitEl = document.getElementById("pkg_ecc002_durationUnit");
-          if (durEl && dur !== null) {
-            durEl.value = String(dur);
-          }
-          if (durUnitEl && (unit === "hours" || unit === "days")) {
-            durUnitEl.value = unit;
-          }
           const ap = radioValue("abdominalPain");
           if (ap === "yes" || ap === "no") setRadioGroupValue("pkg_ecc002_isAbdominalPain", ap);
           const avpu = document.getElementById("avpu").value;
@@ -557,7 +552,7 @@ export function initMandatoryClinicalForm(): void {
         if (has("ECC010")) {
           prefillTextareaIfEmpty(
             "pkg_ecc010_injuryHistoryText",
-            document.getElementById("chiefComplaint").value.trim()
+            valueOrEmpty("chiefComplaint").trim()
           );
         }
 
@@ -643,8 +638,6 @@ export function initMandatoryClinicalForm(): void {
         imgBlock.setAttribute("aria-hidden", imgYes ? "false" : "true");
         if (!imgYes) {
           document.getElementById("imagingModality").value = "";
-          document.getElementById("imagingLocation").value = "";
-          document.getElementById("radiologistNote").value = "";
           document.getElementById("imagingFile").value = "";
         }
 
@@ -681,6 +674,9 @@ export function initMandatoryClinicalForm(): void {
         const rr = numOrNull("respiratoryRate");
         const rrTh = rrFastBreathingThreshold(ageForVitals);
         let rrHtml = "";
+        if (rr !== null) {
+          setRadioGroupValue("respiratoryDistress", rr < 60 ? "no" : "yes");
+        }
         if (rr !== null && rrTh.threshold !== null && ageForVitals && ageForVitals.eccEligible) {
           if (rr >= rrTh.threshold) rrHtml = "<span class='tag-danger'>Fast breathing (≥" + rrTh.threshold + "/min) — " + rrTh.label + "</span>";
           else rrHtml = "<span class='tag-ok'>Below fast-breathing threshold — " + rrTh.label + "</span>";
@@ -798,9 +794,9 @@ export function initMandatoryClinicalForm(): void {
             weightKg: numOrNull("weightKg")
           },
           chiefComplaint: {
-            text: document.getElementById("chiefComplaint").value.trim() || null,
+            text: valueOrEmpty("chiefComplaint").trim() || null,
             duration: numOrNull("chiefComplaintDuration"),
-            durationUnit: document.getElementById("chiefComplaintDurationUnit").value || null,
+            durationUnit: valueOrEmpty("chiefComplaintDurationUnit") || null,
             onset: radioValue("chiefComplaintOnset")
           },
           vitalSigns: {
@@ -891,12 +887,6 @@ export function initMandatoryClinicalForm(): void {
             hasImage: document.getElementById("hasImage").checked,
             imagingModality: document.getElementById("hasImage").checked
               ? document.getElementById("imagingModality").value || null
-              : null,
-            imagingLocation: document.getElementById("hasImage").checked
-              ? document.getElementById("imagingLocation").value.trim() || null
-              : null,
-            radiologistNote: document.getElementById("hasImage").checked
-              ? document.getElementById("radiologistNote").value.trim() || null
               : null,
             imagingFile: document.getElementById("hasImage").checked
               ? fileMeta(document.getElementById("imagingFile"))
@@ -1046,18 +1036,20 @@ export function initMandatoryClinicalForm(): void {
         parts.push(section("Patient demographics", pdRows));
 
         var cc = data.chiefComplaint;
-        var ccRows = "";
-        ccRows += row("Complaint", cc.text);
-        ccRows += row(
-          "Duration",
-          cc.duration != null && cc.durationUnit
-            ? String(cc.duration) + " " + cc.durationUnit
-            : cc.duration != null
-              ? String(cc.duration)
-              : null
-        );
-        ccRows += row("Onset", cc.onset);
-        parts.push(section("Chief complaint", ccRows));
+        if (cc && (cc.text || cc.duration != null || cc.onset)) {
+          var ccRows = "";
+          ccRows += row("Complaint", cc.text);
+          ccRows += row(
+            "Duration",
+            cc.duration != null && cc.durationUnit
+              ? String(cc.duration) + " " + cc.durationUnit
+              : cc.duration != null
+                ? String(cc.duration)
+                : null
+          );
+          ccRows += row("Onset", cc.onset);
+          parts.push(section("Chief complaint", ccRows));
+        }
 
         var vs = data.vitalSigns;
         var ti = vs.tempInterpretation;
@@ -1243,8 +1235,6 @@ export function initMandatoryClinicalForm(): void {
         var imgRows = "";
         imgRows += row("Imaging details provided", img.hasImage);
         imgRows += row("Modality", img.imagingModality);
-        imgRows += row("Location / site", img.imagingLocation);
-        imgRows += row("Radiologist note", img.radiologistNote);
         imgRows += row("Imaging file", img.imagingFile);
         parts.push(section("Imaging", imgRows));
 

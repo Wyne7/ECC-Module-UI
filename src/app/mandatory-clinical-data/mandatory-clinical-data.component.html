@@ -1,7 +1,7 @@
 ﻿  <div class="wrap">
       <header class="no-print">
         <h1>Mandatory clinical data</h1>
-        <p>ECC-style steps. Neonatal screening when age &lt; 28 days. After package routing: <strong>treatment</strong> (step 9), then lab, imaging, and <strong>discharge</strong> (step 12) when inpatient.</p>
+        <p>ECC-style steps. Neonatal screening when age &lt; 28 days. After package routing: <strong>treatment</strong> (step 8), then lab, imaging, and <strong>discharge</strong> (step 11) when inpatient.</p>
       </header>
 
       <div class="criteria-banner no-print" id="eccEligibilityBanner" aria-live="polite">
@@ -12,17 +12,16 @@
       <nav class="steps-nav no-print" aria-label="Form steps">
       <ol class="steps-progress" id="stepsProgress">
         <li class="is-current" data-step-indicator="1" tabindex="0" role="button">Patient Demo</li>
-        <li data-step-indicator="2" tabindex="0" role="button">Chief complaint</li>
-        <li data-step-indicator="3" tabindex="0" role="button">Vital Signs </li>
-        <li data-step-indicator="4" tabindex="0" role="button">General Danger Signs</li>
-        <li data-step-indicator="5" tabindex="0" role="button">General Symptom screening</li>
-        <li data-step-indicator="6" tabindex="0" role="button">Neonatal Screening</li>
-        <li data-step-indicator="7" tabindex="0" role="button">Assessment</li>
-        <li data-step-indicator="8" tabindex="0" role="button">ECC packages</li>
-        <li data-step-indicator="9" tabindex="0" role="button">Treatment</li>
-        <li data-step-indicator="10" tabindex="0" role="button">Lab</li>
-        <li data-step-indicator="11" tabindex="0" role="button">Imaging</li>
-        <li data-step-indicator="12" tabindex="0" role="button">Discharge</li>
+        <li data-step-indicator="2" tabindex="0" role="button">Vital Signs </li>
+        <li data-step-indicator="3" tabindex="0" role="button">General Danger Signs</li>
+        <li data-step-indicator="4" tabindex="0" role="button">General Symptom screening</li>
+        <li data-step-indicator="5" tabindex="0" role="button">Neonatal Screening</li>
+        <li data-step-indicator="6" tabindex="0" role="button">Assessment</li>
+        <li data-step-indicator="7" tabindex="0" role="button">ECC packages</li>
+        <li data-step-indicator="8" tabindex="0" role="button">Treatment</li>
+        <li data-step-indicator="9" tabindex="0" role="button">Lab</li>
+        <li data-step-indicator="10" tabindex="0" role="button">Imaging</li>
+        <li data-step-indicator="11" tabindex="0" role="button">Discharge</li>
       </ol>
       </nav>
 
@@ -61,36 +60,7 @@
 
         <div class="step-panel" data-step="2" id="stepPanel2" aria-labelledby="st2">
           <section>
-            <h2 id="st2">Step 2 — Chief complaint</h2>
-            <div class="row">
-              <label for="chiefComplaint">Chief complaint</label>
-              <div class="field">
-                <textarea id="chiefComplaint" name="chiefComplaint" rows="3" placeholder="Free text"></textarea>
-              </div>
-            </div>
-            <div class="row">
-              <label for="chiefComplaintDuration">Duration of chief complaint</label>
-              <div class="field" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
-                <input type="number" id="chiefComplaintDuration" name="chiefComplaintDuration" min="0" step="any" style="max-width:8rem" />
-                <select id="chiefComplaintDurationUnit" name="chiefComplaintDurationUnit" style="max-width:10rem">
-                  <option value="hours">Hours</option>
-                  <option value="days">Days</option>
-                </select>
-              </div>
-            </div>
-            <div class="row">
-              <div class="row-label" id="lbl-onset">Onset</div>
-              <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-onset">
-                <label><input type="radio" name="chiefComplaintOnset" value="sudden" /> Sudden</label>
-                <label><input type="radio" name="chiefComplaintOnset" value="gradual" /> Gradual</label>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <div class="step-panel" data-step="3" id="stepPanel3" aria-labelledby="st3">
-          <section>
-            <h2 id="st3">Step 3 — Vital signs</h2>
+            <h2 id="st2">Step 2 — Vital signs</h2>
             <p class="hint" style="margin:-0.25rem 0 0.5rem">Reference: Temp 36.5–37.5 °C normal; SpO₂ &lt; 92% on room air = danger; AVPU other than Alert = danger sign.</p>
             <div class="row">
               <label for="tempC">Temperature (°C)</label>
@@ -148,9 +118,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="4" id="stepPanel4" aria-labelledby="st4">
+        <div class="step-panel" data-step="3" id="stepPanel3" aria-labelledby="st3">
           <section>
-            <h2 id="st4">Step 4 — General danger signs</h2>
+            <h2 id="st3">Step 3 — General danger signs</h2>
             <p class="hint" style="margin:-0.25rem 0 0.75rem">Yes/No for each. Signs of shock should correlate with abnormal vitals in practice.</p>
             <div class="row">
               <div class="row-label" id="lbl-rd">Respiratory distress</div>
@@ -190,9 +160,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="5" id="stepPanel5" aria-labelledby="st5">
+        <div class="step-panel" data-step="4" id="stepPanel4" aria-labelledby="st4">
           <section>
-            <h2 id="st5">Step 5 — General symptom screening</h2>
+            <h2 id="st4">Step 4 — General symptom screening</h2>
 
             <div class="subhead">Respiratory</div>
             <div class="row">
@@ -257,7 +227,7 @@
                   <label><input type="radio" name="dhfFeverSymptom" value="yes" /> Yes</label>
                   <label><input type="radio" name="dhfFeverSymptom" value="no" /> No</label>
                 </div>
-                <div class="hint" id="dhfFeverFromVitalsNote">Auto-set from <strong>Temperature (°C)</strong> in Step 3: Yes if &gt; 37.5 °C, No if ≤ 37.5 °C (when temperature is entered).</div>
+                <div class="hint" id="dhfFeverFromVitalsNote">Auto-set from <strong>Temperature (°C)</strong> in Step 2: Yes if &gt; 37.5 °C, No if ≤ 37.5 °C (when temperature is entered).</div>
               </div>
             </div>
             <div class="row">
@@ -268,13 +238,12 @@
               </div>
             </div>
             <div class="row">
-              <label for="hessTest">Hess&apos;s test</label>
+              <label for="hessTest">Hess&apos;s test/NS1 Ag/Dengue IgM</label>
               <div class="field">
                 <select id="hessTest" name="hessTest">
                   <option value="">— Select —</option>
                   <option value="positive">Positive</option>
                   <option value="negative">Negative</option>
-                  <option value="normal">Normal</option>
                   <option value="not_done">Not done</option>
                 </select>
               </div>
@@ -304,9 +273,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="6" id="stepPanel6" aria-labelledby="st6">
+        <div class="step-panel" data-step="5" id="stepPanel5" aria-labelledby="st5">
           <section>
-            <h2 id="st6">Step 6 — Neonatal screening</h2>
+            <h2 id="st5">Step 5 — Neonatal screening</h2>
             <div id="neonatalNotApplicable" class="muted-panel is-hidden">
               This section applies only when age is <strong>under 28 days</strong> (neonate). Fields below are ignored in the exported data when not applicable.
             </div>
@@ -359,9 +328,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="7" id="stepPanel7" aria-labelledby="st7">
+        <div class="step-panel" data-step="6" id="stepPanel6" aria-labelledby="st6">
           <section>
-            <h2 id="st7">Step 7 — Initial clinical assessment</h2>
+            <h2 id="st6">Step 6 — Initial clinical assessment</h2>
             <div class="row">
               <label for="assessmentDate">Date</label>
               <div class="field"><input type="date" id="assessmentDate" name="assessmentDate" /></div>
@@ -399,9 +368,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="8" id="stepPanel8" aria-labelledby="st8">
+        <div class="step-panel" data-step="7" id="stepPanel7" aria-labelledby="st7">
           <section class="package-section" aria-describedby="packageSectionIntro">
-            <h2 id="st8">Step 8 — ECC package clinical documentation</h2>
+            <h2 id="st7">Step 7 — ECC package clinical documentation</h2>
             <p id="packageSectionIntro" class="package-section-lead">
               Eligible packages (ECC001–ECC011 and add-ons) are derived from the patient form. Use the dropdown to open the matching ECC UI; mandatory data is copied into each panel when you change the form.
             </p>
@@ -454,9 +423,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="9" id="stepPanel9" aria-labelledby="st9">
+        <div class="step-panel" data-step="8" id="stepPanel8" aria-labelledby="st8">
           <section>
-            <h2 id="st9">Step 9 — Medications &amp; procedures</h2>
+            <h2 id="st8">Step 8 — Medications &amp; procedures</h2>
             <p class="hint" style="margin-top:0">Same structure as ECC002 treatment.</p>
             <div class="row">
               <div class="row-label" id="lbl-isOralMedication">Oral medication</div>
@@ -546,9 +515,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="10" id="stepPanel10" aria-labelledby="st10">
+        <div class="step-panel" data-step="9" id="stepPanel9" aria-labelledby="st9">
           <section>
-            <h2 id="st10">Step 10 — Lab</h2>
+            <h2 id="st9">Step 9 — Lab</h2>
             <div class="row">
               <div class="row-label" id="lbl-hasLabTest">Lab test</div>
               <div class="field checkbox-row">
@@ -566,9 +535,9 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="11" id="stepPanel11" aria-labelledby="st11">
+        <div class="step-panel" data-step="10" id="stepPanel10" aria-labelledby="st10">
           <section>
-            <h2 id="st11">Step 11 — Imaging</h2>
+            <h2 id="st10">Step 10 — Imaging</h2>
             <div class="row">
               <div class="row-label" id="lbl-hasImage">Imaging</div>
               <div class="field checkbox-row">
@@ -591,18 +560,6 @@
                 </div>
               </div>
               <div class="row">
-                <label for="imagingLocation">Image location</label>
-                <div class="field">
-                  <input type="text" id="imagingLocation" name="imagingLocation" />
-                </div>
-              </div>
-              <div class="row">
-                <label for="radiologistNote">Radiologist note</label>
-                <div class="field">
-                  <textarea id="radiologistNote" name="radiologistNote" rows="3"></textarea>
-                </div>
-              </div>
-              <div class="row">
                 <label for="imagingFile">Imaging image file</label>
                 <div class="field">
                   <input type="file" id="imagingFile" name="imagingFile" accept="image/*" />
@@ -613,12 +570,12 @@
           </section>
         </div>
 
-        <div class="step-panel" data-step="12" id="stepPanel12" aria-labelledby="st12">
+        <div class="step-panel" data-step="11" id="stepPanel11" aria-labelledby="st11">
           <section id="dischargeSection">
-            <h2 id="st12">Step 12 — Discharge information</h2>
+            <h2 id="st11">Step 11 — Discharge information</h2>
             <p class="hint" style="margin-top:0">For <strong>inpatient</strong> episodes only. Outpatient visits typically have no discharge record.</p>
             <div id="dischargeOnlyInpatient" class="muted-panel is-hidden">
-              Discharge fields apply when <strong>Type of service</strong> (step 7) is Inpatient.
+              Discharge fields apply when <strong>Type of service</strong> (step 6) is Inpatient.
             </div>
             <div id="dischargeFieldsBlock">
               <div class="row">

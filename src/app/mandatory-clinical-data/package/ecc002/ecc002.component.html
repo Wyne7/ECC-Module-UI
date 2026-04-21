@@ -18,14 +18,9 @@
                   </div>
                 </div>
                 <div class="row">
-                  <label for="pkg_ecc002_duration">Duration</label>
-                  <div class="field" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
-                    <input type="number" id="pkg_ecc002_duration" name="pkg_ecc002_duration" min="0" step="any" style="max-width:8rem" />
-                    <select id="pkg_ecc002_durationUnit" name="pkg_ecc002_durationUnit" style="max-width:10rem" aria-label="Duration unit">
-                      <option value="hours">Hours</option>
-                      <option value="days">Days</option>
-                    </select>
-                    <div class="hint" style="flex-basis:100%;margin-top:0">Auto-filled from chief complaint duration (same number and unit).</div>
+                  <label for="pkg_ecc002_onset">Onset</label>
+                  <div class="field">
+                    <input type="date" id="pkg_ecc002_onset" name="pkg_ecc002_onset" />
                   </div>
                 </div>
                 <div class="row">
@@ -64,9 +59,14 @@
                   </div>
                 </div>
                 <div class="row">
-                  <label for="pkg_ecc002_skinPinch">Skin pinch</label>
-                  <div class="field"><input type="number" id="pkg_ecc002_skinPinch" name="pkg_ecc002_skinPinch" min="0" step="1" /></div>
-                  <div class="hint" style="flex-basis:100%;margin-top:0">eg. with seconds.</div>
+                  <label for="pkg_ecc002_skinPinch">Skin Pinch Test</label>
+                  <div class="field">
+                    <select id="pkg_ecc002_skinPinch" name="pkg_ecc002_skinPinch">
+                      <option value="">— Select —</option>
+                      <option value="<2">&lt;2</option>
+                      <option value=">2">&gt;2</option>
+                    </select>
+                  </div>
                 </div>
                 <div class="row">
                   <label for="pkg_ecc002_thirst">Thirst</label>
@@ -78,13 +78,6 @@
                       <option>drink quickly</option>
                       <option>drink normally</option>
                     </select>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="row-label" id="lbl-pkg-ecc002-ort">Oral rehydration therapy failed</div>
-                  <div class="field radio-row" role="radiogroup" aria-labelledby="lbl-pkg-ecc002-ort">
-                    <label><input type="radio" name="pkg_ecc002_isOrtFailed" value="yes" /> Yes</label>
-                    <label><input type="radio" name="pkg_ecc002_isOrtFailed" value="no" /> No</label>
                   </div>
                 </div>
                 <div class="row">
