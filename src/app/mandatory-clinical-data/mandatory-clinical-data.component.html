@@ -359,12 +359,6 @@
               <label for="admissionTime">Time of admission</label>
               <div class="field"><input type="time" id="admissionTime" name="admissionTime" /></div>
             </div>
-            <div class="row">
-              <label for="referredBy">Referred by</label>
-              <div class="field">
-                <input type="text" id="referredBy" name="referredBy" placeholder="Free text" />
-              </div>
-            </div>
           </section>
         </div>
 
@@ -547,23 +541,24 @@
             </div>
             <div id="imagingDetailsBlock" class="is-hidden" aria-hidden="true">
               <div class="row">
-                <label for="imagingModality">Imaging type</label>
+                <div class="row-label" id="lbl-imagingModality">Imaging type</div>
                 <div class="field">
-                  <select id="imagingModality" name="imagingModality">
-                    <option value="">— Select —</option>
-                    <option>X-ray</option>
-                    <option>USG</option>
-                    <option>CT</option>
-                    <option>MRI</option>
-                    <option>Other</option>
-                  </select>
+                  <div class="checkbox-row" role="group" aria-labelledby="lbl-imagingModality">
+                    <label><input type="checkbox" name="imagingModality" value="X-ray" /> X-ray</label>
+                    <label><input type="checkbox" name="imagingModality" value="USG" /> USG</label>
+                    <label><input type="checkbox" name="imagingModality" value="CT" /> CT</label>
+                    <label><input type="checkbox" name="imagingModality" value="MRI" /> MRI</label>
+                    <label><input type="checkbox" name="imagingModality" value="Other" /> Other</label>
+                  </div>
+                  <div class="hint">Select one or more imaging types.</div>
                 </div>
               </div>
               <div class="row">
                 <label for="imagingFile">Imaging image file</label>
                 <div class="field">
-                  <input type="file" id="imagingFile" name="imagingFile" accept="image/*" />
-                  <div class="hint">Image upload only (e.g. PNG, JPEG, WebP).</div>
+                  <input type="file" id="imagingFile" name="imagingFile" accept="image/*" multiple />
+                  <div class="hint" id="imagingFileHint">Select imaging type first, then upload one or more images (PNG, JPEG, WebP).</div>
+                  <ul class="hint" id="imagingFileNames" aria-live="polite" style="margin:0.35rem 0 0;padding-left:1rem"></ul>
                 </div>
               </div>
             </div>

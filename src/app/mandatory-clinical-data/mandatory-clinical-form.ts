@@ -13,6 +13,7 @@ export function initMandatoryClinicalForm(): void {
       const clinicalReportWrap = document.getElementById("clinicalReportWrap");
       const clinicalReport = document.getElementById("clinicalReport");
       const outputJson = document.getElementById("outputJson");
+      var imagingSelectedFiles = [];
 
       const TOTAL_STEPS = 11;
       var currentStep = 1;
@@ -42,6 +43,24 @@ export function initMandatoryClinicalForm(): void {
         if (!input || !input.files || !input.files.length) return null;
         const f = input.files[0];
         return { name: f.name, size: f.size, type: f.type || null };
+      }
+
+      function mergeImagingFilesSelection() {
+        const input = document.getElementById("imagingFile");
+        if (!input || !input.files) return;
+        const existing = {};
+        imagingSelectedFiles.forEach(function (file) {
+          existing[file.name + "::" + file.size + "::" + file.lastModified] = file;
+        });
+        Array.from(input.files).forEach(function (file) {
+          existing[file.name + "::" + file.size + "::" + file.lastModified] = file;
+        });
+        imagingSelectedFiles = Object.keys(existing).map(function (k) { return existing[k]; });
+        if (typeof DataTransfer !== "undefined") {
+          const dt = new DataTransfer();
+          imagingSelectedFiles.forEach(function (file) { dt.items.add(file); });
+          input.files = dt.files;
+        }
       }
 
       /** @returns {null | { totalDays: number, ageYears: number, ageMonths: number, ageDays: number, totalMonths: number, classification: string, eccEligible: boolean, display: string }} */
@@ -245,7 +264,7 @@ export function initMandatoryClinicalForm(): void {
         push(
           "ECC001",
           "Management of severe pneumonia / ARI",
-          true,
+          false,
           ecc001Ok,
           "Cough + fast breathing, or SpO₂ < 92%, or difficulty breathing"
         );
@@ -510,8 +529,6 @@ export function initMandatoryClinicalForm(): void {
           copyInputValueById("respiratoryRate", "pkg_ecc001_respiratoryRate");
           copyInputValueById("spo2RoomAir", "pkg_ecc001_spo2");
           setCheckboxById("pkg_ecc001_coughPresent", radioYes("cough"));
-          const rd = radioValue("respiratoryDistress");
-          if (rd === "yes" || rd === "no") setRadioGroupValue("pkg_ecc001_chestIndrawing", rd);
         }
 
         if (has("ECC002")) {
@@ -634,11 +651,45 @@ export function initMandatoryClinicalForm(): void {
 
         const imgYes = document.getElementById("hasImage").checked;
         const imgBlock = document.getElementById("imagingDetailsBlock");
+        const imagingModalityInputs = form.querySelectorAll('input[name="imagingModality"]');
+        const imagingFile = document.getElementById("imagingFile");
+        const imagingFileHint = document.getElementById("imagingFileHint");
+        const imagingFileNames = document.getElementById("imagingFileNames");
         imgBlock.classList.toggle("is-hidden", !imgYes);
         imgBlock.setAttribute("aria-hidden", imgYes ? "false" : "true");
         if (!imgYes) {
-          document.getElementById("imagingModality").value = "";
-          document.getElementById("imagingFile").value = "";
+          Array.from(imagingModalityInputs).forEach(function (el) {
+            el.checked = false;
+          });
+          imagingSelectedFiles = [];
+          imagingFile.value = "";
+        }
+        var selectedImagingTypes = 0;
+        if (imagingModalityInputs && imagingModalityInputs.length) {
+          selectedImagingTypes = Array.from(imagingModalityInputs).filter(function (el) {
+            return el.checked;
+          }).length;
+        }
+        imagingFile.disabled = !imgYes;
+        if (!imgYes) {
+          imagingFile.value = "";
+        }
+        if (imagingFileHint) {
+          imagingFileHint.textContent = !imgYes
+            ? "Enable Imaging first to upload one or more images."
+            : selectedImagingTypes > 0
+              ? "Upload one or more images for the selected imaging type(s)."
+              : "You can upload one or more images. Select imaging type(s) to classify them.";
+        }
+        if (imagingFileNames) {
+          if (!imgYes || !imagingFile.files || imagingFile.files.length === 0) {
+            imagingFileNames.innerHTML = "";
+          } else {
+            var names = Array.from(imagingFile.files).map(function (f) { return f.name; });
+            imagingFileNames.innerHTML = names
+              .map(function (name) { return "<li>" + escapeHtml(name) + "</li>"; })
+              .join("");
+          }
         }
 
         const procYes = radioYes("hasProcedure");
@@ -864,8 +915,7 @@ export function initMandatoryClinicalForm(): void {
             provisionalDiagnosis: document.getElementById("provisionalDiagnosis").value.trim() || null,
             serviceType: document.getElementById("serviceType").value || null,
             admissionOrOpdDate: document.getElementById("admissionOrOpdDate").value || null,
-            admissionTime: document.getElementById("admissionTime").value || null,
-            referredBy: document.getElementById("referredBy").value.trim() || null
+            admissionTime: document.getElementById("admissionTime").value || null
           },
           eligiblePackagesComputed: computeEligiblePackages(),
           selectedEligiblePackage: document.getElementById("eligiblePackageSelect").value || null,
@@ -886,10 +936,24 @@ export function initMandatoryClinicalForm(): void {
           imaging: {
             hasImage: document.getElementById("hasImage").checked,
             imagingModality: document.getElementById("hasImage").checked
-              ? document.getElementById("imagingModality").value || null
+              ? (function () {
+                  const chosen = Array.from(
+                    form.querySelectorAll('input[name="imagingModality"]:checked')
+                  ).map(function (el) { return el.value; });
+                  return chosen.length ? chosen : null;
+                })()
               : null,
             imagingFile: document.getElementById("hasImage").checked
-              ? fileMeta(document.getElementById("imagingFile"))
+              ? (function () {
+                  const el = document.getElementById("imagingFile");
+                  if (!el || !el.files || !el.files.length) return null;
+                  if (el.multiple && el.files.length > 1) {
+                    return Array.from(el.files).map(function (file) {
+                      return { name: file.name, size: file.size, type: file.type || null };
+                    });
+                  }
+                  return fileMeta(el);
+                })()
               : null
           },
           treatment: {
@@ -1144,7 +1208,6 @@ export function initMandatoryClinicalForm(): void {
         icaRows += row("Type of service", st);
         icaRows += row("Admission / OPD date", ica.admissionOrOpdDate);
         icaRows += row("Admission time", ica.admissionTime);
-        icaRows += row("Referred by", ica.referredBy);
         parts.push(section("Clinical assessment", icaRows));
 
         var packs = data.eligiblePackagesComputed || [];
@@ -1259,6 +1322,10 @@ export function initMandatoryClinicalForm(): void {
 
       form.addEventListener("input", syncDynamicUi);
       form.addEventListener("change", syncDynamicUi);
+      document.getElementById("imagingFile").addEventListener("change", function () {
+        mergeImagingFilesSelection();
+        syncDynamicUi();
+      });
       document.getElementById("eligiblePackageSelect").addEventListener("change", syncPackagePanelVisibility);
       syncDynamicUi();
       updateStepUi();
