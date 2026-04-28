@@ -13,10 +13,21 @@ export function initMandatoryClinicalForm(): void {
       const clinicalReportWrap = document.getElementById("clinicalReportWrap");
       const clinicalReport = document.getElementById("clinicalReport");
       const outputJson = document.getElementById("outputJson");
-      var imagingSelectedFiles = [];
 
       const TOTAL_STEPS = 11;
       var currentStep = 1;
+      var imagingSelectedFiles = [];
+      var userEditedAutoBoundFields = {
+        respiratoryDistress: false,
+        dhfFeverSymptom: false,
+        pkgEcc001CoughPresent: false,
+        pkgEcc001TemperatureC: false,
+        pkgEcc001RespiratoryRate: false,
+        pkgEcc001Spo2: false,
+        pkgEcc002IsDiarrhoea: false,
+        pkgEcc002IsAbdominalPain: false,
+        pkgEcc002MentalStatus: false
+      };
 
       function radioValue(name) {
         const el = form.querySelector('input[name="' + name + '"]:checked');
@@ -45,22 +56,15 @@ export function initMandatoryClinicalForm(): void {
         return { name: f.name, size: f.size, type: f.type || null };
       }
 
-      function mergeImagingFilesSelection() {
+      function applyImagingFilesToInput(limitCount) {
         const input = document.getElementById("imagingFile");
-        if (!input || !input.files) return;
-        const existing = {};
-        imagingSelectedFiles.forEach(function (file) {
-          existing[file.name + "::" + file.size + "::" + file.lastModified] = file;
+        if (!input || typeof DataTransfer === "undefined") return;
+        const dt = new DataTransfer();
+        imagingSelectedFiles.slice(0, limitCount).forEach(function (file) {
+          dt.items.add(file);
         });
-        Array.from(input.files).forEach(function (file) {
-          existing[file.name + "::" + file.size + "::" + file.lastModified] = file;
-        });
-        imagingSelectedFiles = Object.keys(existing).map(function (k) { return existing[k]; });
-        if (typeof DataTransfer !== "undefined") {
-          const dt = new DataTransfer();
-          imagingSelectedFiles.forEach(function (file) { dt.items.add(file); });
-          input.files = dt.files;
-        }
+        imagingSelectedFiles = imagingSelectedFiles.slice(0, limitCount);
+        input.files = dt.files;
       }
 
       /** @returns {null | { totalDays: number, ageYears: number, ageMonths: number, ageDays: number, totalMonths: number, classification: string, eccEligible: boolean, display: string }} */
@@ -525,22 +529,34 @@ export function initMandatoryClinicalForm(): void {
         }
 
         if (has("ECC001")) {
-          copyInputValueById("tempC", "pkg_ecc001_temperatureC");
-          copyInputValueById("respiratoryRate", "pkg_ecc001_respiratoryRate");
-          copyInputValueById("spo2RoomAir", "pkg_ecc001_spo2");
-          setCheckboxById("pkg_ecc001_coughPresent", radioYes("cough"));
+          if (!userEditedAutoBoundFields.pkgEcc001TemperatureC) {
+            copyInputValueById("tempC", "pkg_ecc001_temperatureC");
+          }
+          if (!userEditedAutoBoundFields.pkgEcc001RespiratoryRate) {
+            copyInputValueById("respiratoryRate", "pkg_ecc001_respiratoryRate");
+          }
+          if (!userEditedAutoBoundFields.pkgEcc001Spo2) {
+            copyInputValueById("spo2RoomAir", "pkg_ecc001_spo2");
+          }
+          if (!userEditedAutoBoundFields.pkgEcc001CoughPresent) {
+            setCheckboxById("pkg_ecc001_coughPresent", radioYes("cough"));
+          }
         }
 
         if (has("ECC002")) {
           const d = radioValue("diarrhoea");
           const v = radioValue("vomiting");
-          if (d === "yes" || v === "yes") setRadioGroupValue("pkg_ecc002_isDiarrhoea", "yes");
-          else if (d === "no" && v === "no") setRadioGroupValue("pkg_ecc002_isDiarrhoea", "no");
+          if (!userEditedAutoBoundFields.pkgEcc002IsDiarrhoea) {
+            if (d === "yes" || v === "yes") setRadioGroupValue("pkg_ecc002_isDiarrhoea", "yes");
+            else if (d === "no" && v === "no") setRadioGroupValue("pkg_ecc002_isDiarrhoea", "no");
+          }
           const ap = radioValue("abdominalPain");
-          if (ap === "yes" || ap === "no") setRadioGroupValue("pkg_ecc002_isAbdominalPain", ap);
+          if (!userEditedAutoBoundFields.pkgEcc002IsAbdominalPain) {
+            if (ap === "yes" || ap === "no") setRadioGroupValue("pkg_ecc002_isAbdominalPain", ap);
+          }
           const avpu = document.getElementById("avpu").value;
           const msMap = { A: "Normal", V: "Restless", P: "Lethargic", U: "Unconscious" };
-          if (avpu && msMap[avpu]) {
+          if (!userEditedAutoBoundFields.pkgEcc002MentalStatus && avpu && msMap[avpu]) {
             const ms = document.getElementById("pkg_ecc002_mentalStatus");
             if (ms && !String(ms.value || "").trim()) {
               ms.value = msMap[avpu];
@@ -672,14 +688,16 @@ export function initMandatoryClinicalForm(): void {
         }
         imagingFile.disabled = !imgYes;
         if (!imgYes) {
+          imagingSelectedFiles = [];
           imagingFile.value = "";
+        }
+        if (imgYes && selectedImagingTypes > 0 && imagingSelectedFiles.length > selectedImagingTypes) {
+          applyImagingFilesToInput(selectedImagingTypes);
         }
         if (imagingFileHint) {
           imagingFileHint.textContent = !imgYes
             ? "Enable Imaging first to upload one or more images."
-            : selectedImagingTypes > 0
-              ? "Upload one or more images for the selected imaging type(s)."
-              : "You can upload one or more images. Select imaging type(s) to classify them.";
+            : "Upload one or more images for the selected imaging type(s).";
         }
         if (imagingFileNames) {
           if (!imgYes || !imagingFile.files || imagingFile.files.length === 0) {
@@ -707,8 +725,7 @@ export function initMandatoryClinicalForm(): void {
         else if (t <= 38) tempHtml = "<span class='tag-danger'>Fever (&gt;37.5 °C)</span>";
         else tempHtml = "<span class='tag-danger'>Hyperthermia (&gt;38 °C)</span>";
         setHint(document.getElementById("tempInterpretation"), tempHtml);
-
-        if (t !== null) {
+        if (t !== null && !userEditedAutoBoundFields.dhfFeverSymptom) {
           if (t > 37.5) setRadioGroupValue("dhfFeverSymptom", "yes");
           else setRadioGroupValue("dhfFeverSymptom", "no");
         }
@@ -725,7 +742,7 @@ export function initMandatoryClinicalForm(): void {
         const rr = numOrNull("respiratoryRate");
         const rrTh = rrFastBreathingThreshold(ageForVitals);
         let rrHtml = "";
-        if (rr !== null) {
+        if (rr !== null && !userEditedAutoBoundFields.respiratoryDistress) {
           setRadioGroupValue("respiratoryDistress", rr < 60 ? "no" : "yes");
         }
         if (rr !== null && rrTh.threshold !== null && ageForVitals && ageForVitals.eccEligible) {
@@ -915,7 +932,8 @@ export function initMandatoryClinicalForm(): void {
             provisionalDiagnosis: document.getElementById("provisionalDiagnosis").value.trim() || null,
             serviceType: document.getElementById("serviceType").value || null,
             admissionOrOpdDate: document.getElementById("admissionOrOpdDate").value || null,
-            admissionTime: document.getElementById("admissionTime").value || null
+            admissionTime: document.getElementById("admissionTime").value || null,
+            referredBy: document.getElementById("referredBy").value.trim() || null
           },
           eligiblePackagesComputed: computeEligiblePackages(),
           selectedEligiblePackage: document.getElementById("eligiblePackageSelect").value || null,
@@ -1208,6 +1226,7 @@ export function initMandatoryClinicalForm(): void {
         icaRows += row("Type of service", st);
         icaRows += row("Admission / OPD date", ica.admissionOrOpdDate);
         icaRows += row("Admission time", ica.admissionTime);
+        icaRows += row("Referred by", ica.referredBy);
         parts.push(section("Clinical assessment", icaRows));
 
         var packs = data.eligiblePackagesComputed || [];
@@ -1320,10 +1339,63 @@ export function initMandatoryClinicalForm(): void {
         return parts.join("");
       }
 
-      form.addEventListener("input", syncDynamicUi);
-      form.addEventListener("change", syncDynamicUi);
-      document.getElementById("imagingFile").addEventListener("change", function () {
-        mergeImagingFilesSelection();
+      function markUserEditedAutoBoundFields(target) {
+        if (!target) return;
+        if (target.name === "respiratoryDistress") {
+          userEditedAutoBoundFields.respiratoryDistress = true;
+        }
+        if (target.name === "dhfFeverSymptom") {
+          userEditedAutoBoundFields.dhfFeverSymptom = true;
+        }
+        if (target.name === "pkg_ecc001_coughPresent") {
+          userEditedAutoBoundFields.pkgEcc001CoughPresent = true;
+        }
+        if (target.name === "pkg_ecc001_temperatureC") {
+          userEditedAutoBoundFields.pkgEcc001TemperatureC = true;
+        }
+        if (target.name === "pkg_ecc001_respiratoryRate") {
+          userEditedAutoBoundFields.pkgEcc001RespiratoryRate = true;
+        }
+        if (target.name === "pkg_ecc001_spo2") {
+          userEditedAutoBoundFields.pkgEcc001Spo2 = true;
+        }
+        if (target.name === "pkg_ecc002_isDiarrhoea") {
+          userEditedAutoBoundFields.pkgEcc002IsDiarrhoea = true;
+        }
+        if (target.name === "pkg_ecc002_isAbdominalPain") {
+          userEditedAutoBoundFields.pkgEcc002IsAbdominalPain = true;
+        }
+        if (target.name === "pkg_ecc002_mentalStatus") {
+          userEditedAutoBoundFields.pkgEcc002MentalStatus = true;
+        }
+      }
+
+      form.addEventListener("input", function (e) {
+        var target = e.target;
+        markUserEditedAutoBoundFields(target);
+        syncDynamicUi();
+      });
+      form.addEventListener("change", function (e) {
+        var target = e.target;
+        if (target && target.id === "imagingFile" && target.files && target.files.length) {
+          var selectedImagingTypes = Array.from(
+            form.querySelectorAll('input[name="imagingModality"]:checked')
+          ).length;
+          var keep = {};
+          imagingSelectedFiles.forEach(function (file) {
+            keep[file.name + "::" + file.size + "::" + file.lastModified] = file;
+          });
+          Array.from(target.files).forEach(function (file) {
+            keep[file.name + "::" + file.size + "::" + file.lastModified] = file;
+          });
+          imagingSelectedFiles = Object.keys(keep).map(function (k) { return keep[k]; });
+          if (selectedImagingTypes > 0) {
+            applyImagingFilesToInput(selectedImagingTypes);
+          } else {
+            applyImagingFilesToInput(imagingSelectedFiles.length);
+          }
+        }
+        markUserEditedAutoBoundFields(target);
         syncDynamicUi();
       });
       document.getElementById("eligiblePackageSelect").addEventListener("change", syncPackagePanelVisibility);
@@ -1374,6 +1446,16 @@ export function initMandatoryClinicalForm(): void {
       document.getElementById("btnReset").addEventListener("click", function () {
         form.reset();
         currentStep = 1;
+        userEditedAutoBoundFields.respiratoryDistress = false;
+        userEditedAutoBoundFields.dhfFeverSymptom = false;
+        userEditedAutoBoundFields.pkgEcc001CoughPresent = false;
+        userEditedAutoBoundFields.pkgEcc001TemperatureC = false;
+        userEditedAutoBoundFields.pkgEcc001RespiratoryRate = false;
+        userEditedAutoBoundFields.pkgEcc001Spo2 = false;
+        userEditedAutoBoundFields.pkgEcc002IsDiarrhoea = false;
+        userEditedAutoBoundFields.pkgEcc002IsAbdominalPain = false;
+        userEditedAutoBoundFields.pkgEcc002MentalStatus = false;
+        imagingSelectedFiles = [];
         document.getElementById("lengthOfStayDisplay").value = "";
         syncDynamicUi();
         updateStepUi();
