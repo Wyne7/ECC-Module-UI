@@ -928,8 +928,7 @@ export function initMandatoryClinicalForm(): void {
             provisionalDiagnosis: document.getElementById("provisionalDiagnosis").value.trim() || null,
             serviceType: document.getElementById("serviceType").value || null,
             admissionOrOpdDate: document.getElementById("admissionOrOpdDate").value || null,
-            admissionTime: document.getElementById("admissionTime").value || null,
-            referredBy: document.getElementById("referredBy").value.trim() || null
+            admissionTime: document.getElementById("admissionTime").value || null
           },
           eligiblePackagesComputed: computeEligiblePackages(),
           selectedEligiblePackage: document.getElementById("eligiblePackageSelect").value || null,
@@ -1221,7 +1220,6 @@ export function initMandatoryClinicalForm(): void {
         icaRows += row("Type of service", st);
         icaRows += row("Admission / OPD date", ica.admissionOrOpdDate);
         icaRows += row("Admission time", ica.admissionTime);
-        icaRows += row("Referred by", ica.referredBy);
         parts.push(section("Clinical assessment", icaRows));
 
         var packs = data.eligiblePackagesComputed || [];
