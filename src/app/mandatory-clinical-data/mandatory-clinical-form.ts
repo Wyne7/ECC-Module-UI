@@ -56,6 +56,14 @@ export function initMandatoryClinicalForm(): void {
         return { name: f.name, size: f.size, type: f.type || null };
       }
 
+      function computeLengthOfStayDays(admissionDate, dischargeDate) {
+        if (!admissionDate || !dischargeDate) return null;
+        const a = new Date(admissionDate + "T12:00:00");
+        const d = new Date(dischargeDate + "T12:00:00");
+        if (Number.isNaN(a.getTime()) || Number.isNaN(d.getTime())) return null;
+        return Math.max(0, Math.round((d - a) / 86400000));
+      }
+
       function applyImagingFilesToInput(limitCount) {
         const input = document.getElementById("imagingFile");
         if (!input || typeof DataTransfer === "undefined") return;
@@ -247,12 +255,7 @@ export function initMandatoryClinicalForm(): void {
         const inpatient = document.getElementById("serviceType").value === "inpatient";
         const adm = document.getElementById("admissionOrOpdDate").value;
         const dis = document.getElementById("dischargeDate").value;
-        let losDays = null;
-        if (adm && dis) {
-          const a = new Date(adm + "T12:00:00");
-          const d = new Date(dis + "T12:00:00");
-          losDays = Math.max(0, Math.round((d - a) / 86400000));
-        }
+        const losDays = computeLengthOfStayDays(adm, dis);
         const isICU = radioYes("isICU");
         const add004Ok = ecc005Ok && isICU && inpatient && losDays !== null && losDays >= 10;
 
@@ -768,10 +771,8 @@ export function initMandatoryClinicalForm(): void {
         const adm = document.getElementById("admissionOrOpdDate").value;
         const dis = document.getElementById("dischargeDate").value;
         const losEl = document.getElementById("lengthOfStayDisplay");
-        if (inpatient && adm && dis) {
-          const a = new Date(adm + "T12:00:00");
-          const d = new Date(dis + "T12:00:00");
-          const los = Math.max(0, Math.round((d - a) / 86400000));
+        const los = computeLengthOfStayDays(adm, dis);
+        if (los !== null) {
           losEl.value = los + " day(s)";
         } else {
           losEl.value = "";
@@ -837,11 +838,7 @@ export function initMandatoryClinicalForm(): void {
         let lengthOfStayDays = null;
         const adm = document.getElementById("admissionOrOpdDate").value;
         const dis = document.getElementById("dischargeDate").value;
-        if (inpatient && adm && dis) {
-          const a = new Date(adm + "T12:00:00");
-          const d = new Date(dis + "T12:00:00");
-          lengthOfStayDays = Math.max(0, Math.round((d - a) / 86400000));
-        }
+        lengthOfStayDays = computeLengthOfStayDays(adm, dis);
 
         return {
           patientDemographics: {
@@ -928,7 +925,6 @@ export function initMandatoryClinicalForm(): void {
               }
             : null,
           initialClinicalAssessment: {
-            assessmentDate: document.getElementById("assessmentDate").value || null,
             provisionalDiagnosis: document.getElementById("provisionalDiagnosis").value.trim() || null,
             serviceType: document.getElementById("serviceType").value || null,
             admissionOrOpdDate: document.getElementById("admissionOrOpdDate").value || null,
@@ -1218,7 +1214,6 @@ export function initMandatoryClinicalForm(): void {
 
         var ica = data.initialClinicalAssessment;
         var icaRows = "";
-        icaRows += row("Assessment date", ica.assessmentDate);
         icaRows += row("Provisional diagnosis", ica.provisionalDiagnosis);
         var st = ica.serviceType;
         if (st === "inpatient") st = "Inpatient";
